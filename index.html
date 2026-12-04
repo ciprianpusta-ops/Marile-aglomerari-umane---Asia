@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marile aglomerări umane - Lecție Interactivă</title>
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --bg: #f0f9ff;
+      --card-bg: #ffffff;
+      --border: #bae6fd;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --correct: #16a34a;
+      --wrong: #dc2626;
+      --radius: 10px;
+      --shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 0 10px 30px 10px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* HEADER CU LOGO PE DREAPTA */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--card-bg);
+      padding: 12px 18px;
+      border-radius: 0 0 var(--radius) var(--radius);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      border-top: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    header h1 {
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      margin-bottom: 2px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-logo {
+      height: 44px;
+      width: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid var(--primary);
+    }
+
+    /* CARDURI EXERCIȚII */
+    .exercise-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 6px;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: white;
+      font-weight: bold;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .instruction {
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+    }
+
+    /* CASETE ÎNTREBĂRI */
+    .q-box {
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .q-label {
+      font-weight: 600;
+      font-size: 0.89rem;
+      margin-bottom: 8px;
+      display: block;
+      color: #1e293b;
+    }
+
+    /* DISPUNERE ORIZONTALĂ A VARIANTELOR GRILĂ */
+    .options-list {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-item {
+      flex: 1 1 calc(50% - 10px);
+      min-width: 220px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-item:hover {
+      background: #f0f9ff;
+      border-color: var(--primary);
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    /* STILURI A / F */
+    .af-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .af-statement {
+      font-weight: 600;
+      font-size: 0.86rem;
+      flex: 1;
+    }
+
+    .af-buttons {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .af-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: white;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .af-btn.selected-a {
+      background: #16a34a;
+      color: white;
+      border-color: #16a34a;
+    }
+
+    .af-btn.selected-f {
+      background: #dc2626;
+      color: white;
+      border-color: #dc2626;
+    }
+
+    /* DRAG & DROP */
+    .drag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .drag-item {
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: grab;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    .drag-item:active {
+      cursor: grabbing;
+      background: #e0f2fe;
+    }
+
+    .drag-handle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* BUTOANE */
+    .btn-action-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .btn-check-ex {
+      padding: 8px 16px;
+      background: var(--primary);
+      color: white;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-check-ex:hover {
+      background: var(--primary-dark);
+    }
+
+    .feedback {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
+    .ex-summary-fb {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .correct { color: var(--correct); }
+    .wrong { color: var(--wrong); }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-left">
+      <h1>Marile aglomerări umane</h1>
+      <p>Lecția 8 - Geografie, Clasa a VII-a</p>
+    </div>
+    <div class="header-right">
+      <img src="cipri cartoon.png" alt="Logo" class="header-logo">
+    </div>
+  </header>
+
+  <form id="lessonForm">
+
+    <!-- EXERCIȚIUL 1: 4 ÎNTREBĂRI GRILĂ -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">1</span>
+        <h2>Întrebări cu alegere multiplă</h2>
+      </div>
+      <p class="instruction">Selectează răspunsul corect pe baza datelor din lecție:</p>
+
+      <!-- Q1 -->
+      <div class="q-box">
+        <label class="q-label">1. Câte megaorașe deținea Asia în anul 2023?</label>
+        <div class="options-list" id="ex1_q1_options">
+          <label class="option-item">
+            <input type="radio" name="ex1_q1" value="correct">
+            <span class="option-text">21 de megaorașe</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q1" value="w1">
+            <span class="option-text">15 megaorașe</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q1" value="w2">
+            <span class="option-text">341 de megaorașe</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q1" value="w3">
+            <span class="option-text">229 de megaorașe</span>
+          </label>
+        </div>
+        <div id="ex1_q1_fb" class="feedback"></div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="q-box">
+        <label class="q-label">2. Care este regiunea asiatică cu cel mai mare număr de locuitori în anul 2023?</label>
+        <div class="options-list" id="ex1_q2_options">
+          <label class="option-item">
+            <input type="radio" name="ex1_q2" value="w1">
+            <span class="option-text">Asia de Est</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q2" value="correct">
+            <span class="option-text">Asia de Sud</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q2" value="w2">
+            <span class="option-text">Asia de Sud-Est</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q2" value="w3">
+            <span class="option-text">Asia de Vest și Sud-Vest</span>
+          </label>
+        </div>
+        <div id="ex1_q2_fb" class="feedback"></div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="q-box">
+        <label class="q-label">3. Ce megaoraș asiatic este situat pe două continente, pe ambele maluri ale strâmtorii Bosfor?</label>
+        <div class="options-list" id="ex1_q3_options">
+          <label class="option-item">
+            <input type="radio" name="ex1_q3" value="correct">
+            <span class="option-text">Istanbul</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q3" value="w1">
+            <span class="option-text">Jakarta</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q3" value="w2">
+            <span class="option-text">Karachi</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q3" value="w3">
+            <span class="option-text">Manila</span>
+          </label>
+        </div>
+        <div id="ex1_q3_fb" class="feedback"></div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="q-box">
+        <label class="q-label">4. Cât însumează populația din Asia de Est și Asia de Sud la un loc din populația totală a continentului?</label>
+        <div class="options-list" id="ex1_q4_options">
+          <label class="option-item">
+            <input type="radio" name="ex1_q4" value="correct">
+            <span class="option-text">Peste 75% din populația totală a Asiei</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q4" value="w1">
+            <span class="option-text">Aproximativ 45% din populația totală a Asiei</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q4" value="w2">
+            <span class="option-text">Sub 30% din populația totală a Asiei</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex1_q4" value="w3">
+            <span class="option-text">Peste 90% din populația totală a Asiei</span>
+          </label>
+        </div>
+        <div id="ex1_q4_fb" class="feedback"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx1()">Verifică Exercițiul 1</button>
+      </div>
+      <div id="ex1_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 2: 4 ÎNTREBĂRI ADEVĂRAT / FALS -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">2</span>
+        <h2>Adevărat sau Fals?</h2>
+      </div>
+      <p class="instruction">Alege A sau F pentru fiecare enunț:</p>
+
+      <div class="af-row">
+        <span class="af-statement">a) Numărul orașelor asiatice cu peste 1 milion de locuitori a crescut de la 229 la 341 în perioada 2010–2023.</span>
+        <div class="af-buttons">
+          <button type="button" class="af-btn" id="ex2_1_A" onclick="setAF(1, 'A')">A</button>
+          <button type="button" class="af-btn" id="ex2_1_F" onclick="setAF(1, 'F')">F</button>
+        </div>
+      </div>
+
+      <div class="af-row">
+        <span class="af-statement">b) Cel mai sudic oraș asiatic cu peste 10 milioane de locuitori menționat în lecție este Osaka.</span>
+        <div class="af-buttons">
+          <button type="button" class="af-btn" id="ex2_2_A" onclick="setAF(2, 'A')">A</button>
+          <button type="button" class="af-btn" id="ex2_2_F" onclick="setAF(2, 'F')">F</button>
+        </div>
+      </div>
+
+      <div class="af-row">
+        <span class="af-statement">c) În regiunile Asia de Sud și Asia de Est este concentrată peste 45% din populația mondială.</span>
+        <div class="af-buttons">
+          <button type="button" class="af-btn" id="ex2_3_A" onclick="setAF(3, 'A')">A</button>
+          <button type="button" class="af-btn" id="ex2_3_F" onclick="setAF(3, 'F')">F</button>
+        </div>
+      </div>
+
+      <div class="af-row">
+        <span class="af-statement">d) Asia de Nord este regiunea cu cea mai mare populație din Asia, însumând 2017 milioane de locuitori.</span>
+        <div class="af-buttons">
+          <button type="button" class="af-btn" id="ex2_4_A" onclick="setAF(4, 'A')">A</button>
+          <button type="button" class="af-btn" id="ex2_4_F" onclick="setAF(4, 'F')">F</button>
+        </div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx2()">Verifică Exercițiul 2</button>
+      </div>
+      <div id="ex2_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 3: IERARHIZARE DRAG & DROP -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">3</span>
+        <h2>Ierarhizare Drag & Drop</h2>
+      </div>
+      <p class="instruction">Ordonează următoarele megaorașe asiatice în ordine descrescătoare a populației:</p>
+
+      <div class="drag-list" id="dragContainer">
+        <div class="drag-item" draggable="true" data-id="delhi">
+          <span>New Delhi</span>
+          <span class="drag-handle">☰</span>
+        </div>
+        <div class="drag-item" draggable="true" data-id="tokyo">
+          <span>Tōkyō</span>
+          <span class="drag-handle">☰</span>
+        </div>
+        <div class="drag-item" draggable="true" data-id="dhaka">
+          <span>Dhaka</span>
+          <span class="drag-handle">☰</span>
+        </div>
+        <div class="drag-item" draggable="true" data-id="shanghai">
+          <span>Shanghai</span>
+          <span class="drag-handle">☰</span>
+        </div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx3()">Verifică Ierarhizarea</button>
+      </div>
+      <div id="ex3_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 4: SOLICITARE DE EXPLICAȚII -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">4</span>
+        <h2>Exercițiu de Explicație Geografică</h2>
+      </div>
+      <p class="instruction">Selectează opțiunea care explică cel mai bine distribuția populației Asiei pe văile fluviilor Indus, Gange și Chang Jiang:</p>
+
+      <div class="q-box">
+        <label class="q-label">Cum se explică formarea marilor concentrări umane de-a lungul fluviilor menționate în lecție?</label>
+        <div class="options-list" id="ex4_options">
+          <label class="option-item">
+            <input type="radio" name="ex4_opt" value="correct">
+            <span class="option-text">Văile fluviilor Indus, Gange și Chang Jiang oferă terenuri joase netede, soluri aluviale fertile și surse de apă permanente necesare agriculturii și dezvoltării marilor așezări.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex4_opt" value="w1">
+            <span class="option-text">Văile fluviale sunt preferate exclusiv pentru că acolo este interzisă construcția podurilor și a drumurilor industriale.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex4_opt" value="w2">
+            <span class="option-text">Concentrarea are loc deoarece regiunile înalte de podiș și munte din Asia sunt acoperite tot timpul anului de ghețari continentali impenetrabili.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex4_opt" value="w3">
+            <span class="option-text">Populația s-a stabilit de-a lungul fluviilor deoarece este singura zonă din Asia unde nu există activitate seismică.</span>
+          </label>
+        </div>
+        <div id="ex4_fb" class="feedback"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx4()">Verifică Exercițiul 4</button>
+      </div>
+      <div id="ex4_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 5: CAUZE / URMĂRI -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">5</span>
+        <h2>Relația Cauză – Urmare</h2>
+      </div>
+      <p class="instruction">Identifică perechea corectă cauză–urmare bazată pe datele din intervalul 2010–2023 din lecție:</p>
+
+      <div class="q-box">
+        <div class="options-list" id="ex5_options">
+          <label class="option-item">
+            <input type="radio" name="ex5_opt" value="correct">
+            <span class="option-text"><strong>Cauză:</strong> Ritmul intens de dezvoltare economică și explozia demografică din Asia în perioada 2010–2023. <br><strong>Urmare:</strong> Creșterea numărului de megaorașe de la 15 la 21 și a orașelor milionare de la 229 la 341.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex5_opt" value="w1">
+            <span class="option-text"><strong>Cauză:</strong> Migrarea masivă a populației din marile orașe spre zonele rurale din Asia de Nord. <br><strong>Urmare:</strong> Scăderea numărului de orașe milionare în Asia de la 341 la 229.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex5_opt" value="w2">
+            <span class="option-text"><strong>Cauză:</strong> Dispariția activităților industriale din Japonia, India și China. <br><strong>Urmare:</strong> Formarea primelor megalopolisuri rurale de-a lungul fluviului Indus.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex5_opt" value="w3">
+            <span class="option-text"><strong>Cauză:</strong> Egalizarea populației din toate regiunile Asiei la câte 500 de milioane de locuitori. <br><strong>Urmare:</strong> Mutarea capitalei Turciei în Indonezia.</span>
+          </label>
+        </div>
+        <div id="ex5_fb" class="feedback"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx5()">Verifică Exercițiul 5</button>
+      </div>
+      <div id="ex5_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 6: ARGUMENTARE -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">6</span>
+        <h2>Exercițiu de Argumentare</h2>
+      </div>
+      <p class="instruction">Selectează argumentul cel mai bine susținut de datele statistice din manual:</p>
+
+      <div class="q-box">
+        <label class="q-label">Care este argumentul care demonstrează că populația Asiei este distribuită extrem de inegal pe continent?</label>
+        <div class="options-list" id="ex6_options">
+          <label class="option-item">
+            <input type="radio" name="ex6_opt" value="correct">
+            <span class="option-text">Contrastul demografic uriaș dintre regiunile estice și sudice foarte populate și regiunile puțin populate precum Asia de Nord sau Asia Centrală.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex6_opt" value="w1">
+            <span class="option-text">Faptul că toate regiunile Asiei au o densitate identică, dar numărul de megaorașe este diferit.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex6_opt" value="w2">
+            <span class="option-text">Faptul că în Asia de Nord locuiește peste 80% din populația asiatică, restul regiunilor fiind nehabitate.</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex6_opt" value="w3">
+            <span class="option-text">Alegerea orașului Istanbul ca singurul megaoraș asiatic populat exclusiv de locuitori din Asia Centrală.</span>
+          </label>
+        </div>
+        <div id="ex6_fb" class="feedback"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx6()">Verifică Exercițiul 6</button>
+      </div>
+      <div id="ex6_summary" class="ex-summary-fb"></div>
+    </div>
+
+    <!-- EXERCIȚIUL 7: FORMULAREA UNEI OPINII -->
+    <div class="exercise-card">
+      <div class="card-title">
+        <span class="badge-num">7</span>
+        <h2>Formularea unei opinii fundamentate</h2>
+      </div>
+      <p class="instruction">Selectează opinia care sintetizează corect fenomenul de extindere a spațiilor urbane de tip megalopolis:</p>
+
+      <div class="q-box">
+        <div class="options-list" id="ex7_options">
+          <label class="option-item">
+            <input type="radio" name="ex7_opt" value="correct">
+            <span class="option-text">„Consider că individualizarea ariilor urbanizate de tip megalopolis în Japonia, India, China și Indonezia este un rezultat firesc al dinamicii economice și al concentrării populației, cerând o planificare teritorială modernă.”</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex7_opt" value="w1">
+            <span class="option-text">„În opinia mea, megalopolisurile asiatice sunt structuri geografice temporare care vor dispărea complet până la sfârșitul acestui an.”</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex7_opt" value="w2">
+            <span class="option-text">„Sunt de părere că extinderea megalopolisurilor ar trebui oprită prin mutarea tuturor orașelor milionare în insulele nepopulate din Oceanul Arctic.”</span>
+          </label>
+          <label class="option-item">
+            <input type="radio" name="ex7_opt" value="w3">
+            <span class="option-text">„Consider că termenul de megalopolis se aplică doar localităților rurale care au sub 100 de locuitori.”</span>
+          </label>
+        </div>
+        <div id="ex7_fb" class="feedback"></div>
+      </div>
+
+      <div class="btn-action-group">
+        <button type="button" class="btn-check-ex" onclick="checkEx7()">Verifică Exercițiul 7</button>
+      </div>
+      <div id="ex7_summary" class="ex-summary-fb"></div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+  // AMESTECAREA ALEATORIE A ELEMENTELOR DINTR-UN CONTAINER
+  function shuffleContainer(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const items = Array.from(container.children);
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      container.appendChild(items[j]);
+    }
+  }
+
+  // AMESTECAREA AUTOMATĂ A TUTUROR VARIANTELOR DE RĂSPUNS
+  function shuffleAll() {
+    const containersToShuffle = [
+      'ex1_q1_options', 'ex1_q2_options', 'ex1_q3_options', 'ex1_q4_options',
+      'dragContainer', 'ex4_options', 'ex5_options', 'ex6_options', 'ex7_options'
+    ];
+    containersToShuffle.forEach(shuffleContainer);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    shuffleAll();
+    initDragAndDrop();
+  });
+
+  // EXERCIȚIUL 1: VERIFICARE
+  function checkEx1() {
+    let score = 0;
+    const questions = ['ex1_q1', 'ex1_q2', 'ex1_q3', 'ex1_q4'];
+    
+    questions.forEach(q => {
+      const sel = document.querySelector(`input[name="${q}"]:checked`);
+      const fb = document.getElementById(`${q}_fb`);
+      if (sel && sel.value === 'correct') {
+        score++;
+        fb.innerHTML = '<span class="correct">✓ Corect!</span>';
+      } else if (sel) {
+        fb.innerHTML = '<span class="wrong">✗ Incorect. Verifică datele din lecție.</span>';
+      } else {
+        fb.innerHTML = '<span class="wrong">⚠️ Selectează o opțiune!</span>';
+      }
+    });
+
+    showSummary('ex1_summary', score, 4);
+  }
+
+  // EXERCIȚIUL 2: A / F
+  const ex2Answers = { 1: null, 2: null, 3: null, 4: null };
+
+  function setAF(num, val) {
+    ex2Answers[num] = val;
+    document.getElementById(`ex2_${num}_A`).className = 'af-btn ' + (val === 'A' ? 'selected-a' : '');
+    document.getElementById(`ex2_${num}_F`).className = 'af-btn ' + (val === 'F' ? 'selected-f' : '');
+  }
+
+  function checkEx2() {
+    let score = 0;
+    const correct = { 1: 'A', 2: 'F', 3: 'A', 4: 'F' };
+    for (let i = 1; i <= 4; i++) {
+      if (ex2Answers[i] === correct[i]) score++;
+    }
+    showSummary('ex2_summary', score, 4);
+  }
+
+  // EXERCIȚIUL 3: DRAG & DROP LOGIC
+  function initDragAndDrop() {
+    const container = document.getElementById('dragContainer');
+    let draggedItem = null;
+
+    container.addEventListener('dragstart', (e) => {
+      draggedItem = e.target.closest('.drag-item');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+
+    container.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      const target = e.target.closest('.drag-item');
+      if (target && target !== draggedItem) {
+        const rect = target.getBoundingClientRect();
+        const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+        container.insertBefore(draggedItem, next ? target.nextSibling : target);
+      }
+    });
+  }
+
+  function checkEx3() {
+    const items = Array.from(document.querySelectorAll('#dragContainer .drag-item'));
+    const order = items.map(item => item.getAttribute('data-id'));
+    const correctOrder = ['tokyo', 'delhi', 'shanghai', 'dhaka'];
+    
+    let isCorrect = true;
+    for (let i = 0; i < correctOrder.length; i++) {
+      if (order[i] !== correctOrder[i]) {
+        isCorrect = false;
+        break;
+      }
+    }
+
+    const fb = document.getElementById('ex3_summary');
+    fb.style.display = 'block';
+    if (isCorrect) {
+      fb.style.backgroundColor = '#ecfdf5';
+      fb.style.color = '#065f46';
+      fb.style.border = '1px solid #a7f3d0';
+      fb.innerHTML = '🎉 Ordine corectă! Tōkyō > New Delhi > Shanghai > Dhaka.';
+    } else {
+      fb.style.backgroundColor = '#fef2f2';
+      fb.style.color = '#991b1b';
+      fb.style.border = '1px solid #fecaca';
+      fb.innerHTML = '⚠️ Ordinea nu este corectă. Reanalizează datele din lecție și reordonează!';
+    }
+  }
+
+  // EXERCIȚIILE 4 - 7 (SINGLE CHOICE GENERIC)
+  function checkGeneric(optName, fbId, summaryId) {
+    const sel = document.querySelector(`input[name="${optName}"]:checked`);
+    const fb = document.getElementById(fbId);
+    let score = 0;
+
+    if (sel && sel.value === 'correct') {
+      score = 1;
+      fb.innerHTML = '<span class="correct">✓ Corect! Ai selectat varianta optimă.</span>';
+    } else if (sel) {
+      fb.innerHTML = '<span class="wrong">✗ Incorect. Analizează mai atent textul lecției.</span>';
+    } else {
+      fb.innerHTML = '<span class="wrong">⚠️ Selectează un răspuns!</span>';
+    }
+
+    showSummary(summaryId, score, 1);
+  }
+
+  function checkEx4() { checkGeneric('ex4_opt', 'ex4_fb', 'ex4_summary'); }
+  function checkEx5() { checkGeneric('ex5_opt', 'ex5_fb', 'ex5_summary'); }
+  function checkEx6() { checkGeneric('ex6_opt', 'ex6_fb', 'ex6_summary'); }
+  function checkEx7() { checkGeneric('ex7_opt', 'ex7_fb', 'ex7_summary'); }
+
+  // SUMAR FINAL PER EXERCIȚIU
+  function showSummary(elementId, score, total) {
+    const el = document.getElementById(elementId);
+    el.style.display = 'block';
+    if (score === total) {
+      el.style.backgroundColor = '#ecfdf5';
+      el.style.color = '#065f46';
+      el.style.border = '1px solid #a7f3d0';
+      el.innerHTML = `🎉 Felicitări! Punctaj maxim: ${score}/${total} puncte!`;
+    } else {
+      el.style.backgroundColor = '#fef2f2';
+      el.style.color = '#991b1b';
+      el.style.border = '1px solid #fecaca';
+      el.innerHTML = `⚠️ Ai obținut ${score} din ${total} puncte. Reîncearcă!`;
+    }
+  }
+</script>
+
+</body>
+</html>
